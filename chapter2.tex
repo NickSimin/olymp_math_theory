@@ -1,0 +1,11 @@
+\documentclass[11pt,a4paper]{report}
+\input{preamble}
+\usepackage{xr}
+\externaldocument[master-]{handbook}[../handbook.pdf]
+\renewcommand{\otherref}[1]{\ref{master-#1}}
+
+\begin{document}
+\coursefrontmatter{Принцип крайнего}
+\setcounter{chapter}{1}
+\input{chapter2/content}
+\end{document}

@@ -1,0 +1,109 @@
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{russian}
+\setotherlanguage{english}
+
+\setmainfont{Liberation Serif}
+\setsansfont{Liberation Sans}
+\setmonofont{Liberation Mono}
+
+% amsmath и mathtools должны быть загружены до unicode-math,
+% иначе \underbrace и другие растяжимые знаки теряют глифы.
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{unicode-math}
+\setmathfont{Latin Modern Math}
+
+% ============================================================
+%  Геометрия, математика, оформление
+% ============================================================
+\usepackage[margin=2.4cm]{geometry}
+\setlength{\emergencystretch}{3em}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!50!black,
+  urlcolor=blue!50!black,
+  citecolor=blue!50!black
+}
+
+% ============================================================
+%  Теоремы
+% ============================================================
+\newtheoremstyle{russian}
+  {3pt}
+  {3pt}
+  {\itshape}
+  {}
+  {\bfseries}
+  {.}
+  { }
+  {}
+
+\theoremstyle{russian}
+\newtheorem{theorem}{Теорема}[section]
+\newtheorem{lemma}[theorem]{Лемма}
+\newtheorem{proposition}[theorem]{Предложение}
+\newtheorem{corollary}[theorem]{Следствие}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Определение}
+\newtheorem{example}[theorem]{Пример}
+\newtheorem{exercise}[theorem]{Упражнение}
+\newtheorem{remark}[theorem]{Замечание}
+
+\renewcommand{\proofname}{Доказательство}
+\renewcommand{\qedsymbol}{\rule{0.8ex}{0.8ex}}
+
+% ============================================================
+%  Макросы
+% ============================================================
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\fr}[1]{\left\{ #1\right\}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\outdeg}{\operatorname{outdeg}}
+\newcommand{\indeg}{\operatorname{indeg}}
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\conv}{\operatorname{conv}}
+\DeclareMathOperator{\lcm}{lcm}
+
+\setlist[itemize]{topsep=2pt,itemsep=1pt,parsep=0pt}
+\setlist[enumerate]{topsep=2pt,itemsep=1pt,parsep=0pt}
+
+% Обложка и оглавление общие для отдельных глав и справочника.
+\setcounter{tocdepth}{1}
+\newcommand{\coursefrontmatter}[1]{%
+  \begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    {\sffamily\large ОЛИМПИАДНАЯ КОМБИНАТОРИКА\par}
+    \vspace{0.8cm}
+    {\Huge\bfseries #1\par}
+    \vspace{0.8cm}
+    {\Large Справочник с доказательствами и задачами\par}
+    \vspace{0.9cm}
+    \rule{0.76\textwidth}{0.4pt}\par
+    \vspace{0.6cm}
+    {\large Часть I. Методы\par}
+    \vfill
+    {\small По материалам курса Дмитрия Крохалева\par
+    \url{https://mitiakrokhalev-lab.github.io/olimp-kombinatorika/}\par}
+  \end{titlepage}
+  \tableofcontents
+}
+
+\newcommand{\otherref}[1]{\ref{#1}}

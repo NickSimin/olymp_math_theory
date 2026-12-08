@@ -1,0 +1,11 @@
+\documentclass[11pt,a4paper]{report}
+\input{preamble}
+\usepackage{xr}
+\externaldocument[master-]{handbook}[../handbook.pdf]
+\renewcommand{\otherref}[1]{\ref{master-#1}}
+
+\begin{document}
+\coursefrontmatter{Вероятностный метод}
+\setcounter{chapter}{11}
+\input{chapter12/content}
+\end{document}
