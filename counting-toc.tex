@@ -1,0 +1,15 @@
+\documentclass[11pt,a4paper]{report}
+\input{preamble}
+\usepackage{xr}
+\externaldocument{counting-part}
+\pagestyle{empty}
+\setlength{\unitlength}{1bp}
+\newcommand{\tocrow}[3]{\put(68,-#1){\makebox[459bp][l]{\textbf{#2}\hfill\textbf{#3}}}}
+\begin{document}
+\null
+\AddToHookNext{shipout/foreground}{%
+  \tocrow{566}{III\quad Перечислительная комбинаторика}{90}%
+  \tocrow{590}{21\quad Олимпиадные методы подсчёта}{\pageref*{ch:counting-olympiad}}%
+  \tocrow{610}{22\quad Систематическое перечисление}{\pageref*{ch:counting-systematic}}%
+}
+\end{document}

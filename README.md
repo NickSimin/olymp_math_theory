@@ -24,3 +24,16 @@ latexmk -xelatex exercises.tex chapter1.tex chapter2.tex chapter3.tex chapter4.t
 latexmk -xelatex chapter12a.tex geometry-toc.tex
 mutool run insert-geometry.js handbook-with-additions.pdf chapter12a.pdf geometry-toc.pdf handbook-with-geometry.pdf
 ~~~
+
+## Часть III. Перечислительная комбинаторика
+
+Актуальное общее издание — [handbook-with-counting.pdf](handbook-with-counting.pdf).
+Главы 21 и 22 идут подряд в начале части III. Отдельные выпуски находятся
+в папках chapter21 и chapter22.
+
+Для сборки части III и её добавления к изданию с главой 12А:
+
+~~~sh
+latexmk -xelatex chapter21.tex chapter22.tex counting-part.tex counting-toc.tex
+mutool run append-counting.js handbook-with-geometry.pdf counting-part.pdf counting-toc.pdf handbook-with-counting.pdf
+~~~
